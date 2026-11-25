@@ -5,7 +5,7 @@ useReveal(el)
 </script>
 
 <template>
-  <section ref="el" class="px-page grid gap-10 bg-olive py-28 text-cream md:grid-cols-[1fr_3fr] max-sm:py-16">
+  <section ref="el" class="px-page grid gap-10 bg-olive bg-[radial-gradient(120%_90%_at_100%_0%,var(--color-olive-500),transparent_60%),radial-gradient(90%_80%_at_0%_100%,var(--color-olive-800),transparent_65%)] py-28 text-cream md:grid-cols-[1fr_3fr] max-sm:py-16">
     <p data-reveal class="eyebrow text-sage-light">{{ block.eyebrow }}</p>
     <div>
       <FillTitle tag="p" plain :text="block.text" class="max-w-[30ch] font-serif text-[clamp(1.625rem,3.2vw,2.625rem)] font-light leading-[1.28] tracking-[-0.015em]" />

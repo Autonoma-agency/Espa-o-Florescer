@@ -18,7 +18,7 @@ useReveal(el)
 </script>
 
 <template>
-  <section ref="el" class="px-page bg-sand py-28 max-sm:py-16">
+  <section ref="el" class="px-page bg-sand-200 py-28 max-sm:py-16">
     <div v-if="block.title || block.text || block.cta" class="flex flex-wrap items-end justify-between gap-8">
       <div class="max-w-2xl">
         <FillTitle v-if="block.title" :text="block.title" />

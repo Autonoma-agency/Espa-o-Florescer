@@ -11,9 +11,9 @@ const toggle = (i: number) => { open.value = open.value === i ? null : i }
 </script>
 
 <template>
-  <section :id="block.id" class="px-page scroll-mt-24 bg-sand py-28 max-sm:py-16">
-    <div class="mx-auto grid w-full max-w-[1200px] grid-cols-1 border-y border-parchment md:grid-cols-[5fr_7fr] md:border-x">
-      <div class="flex flex-col gap-5 border-b border-parchment px-6 pt-12 pb-8 md:border-b-0 md:border-e md:px-10 md:py-16">
+  <section :id="block.id" class="px-page scroll-mt-24 bg-sand-100 py-28 max-sm:py-16">
+    <div class="mx-auto grid w-full max-w-[1200px] grid-cols-1 border-y border-sand-300 md:grid-cols-[5fr_7fr] md:border-x">
+      <div class="flex flex-col gap-5 border-b border-sand-300 px-6 pt-12 pb-8 md:border-b-0 md:border-e md:px-10 md:py-16">
         <div class="md:sticky md:top-28 flex flex-col gap-5">
           <span v-if="block.eyebrow" class="eyebrow text-sun-deep">{{ block.eyebrow }}</span>
           <FillTitle :text="block.title" />
@@ -22,7 +22,7 @@ const toggle = (i: number) => { open.value = open.value === i ? null : i }
       </div>
 
       <div class="flex flex-col justify-center px-6 py-4 md:px-10 md:py-8">
-        <div v-for="(item, i) in block.items" :key="item.q" class="border-b border-parchment last:border-b-0">
+        <div v-for="(item, i) in block.items" :key="item.q" class="border-b border-sand-300 last:border-b-0">
           <h3 class="flex">
             <button
               :id="`${block.id}-q-${i}`"
