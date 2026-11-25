@@ -6,12 +6,52 @@
   arco e rodapé, 10% Signal Yellow (#ffd21f) nos botões e destaques.
 */
 @theme {
-  /* Superfícies */
-  --color-sand: #d8c3a0;        /* fundo base (60%) */
-  --color-sand-light: #e4d4b8;  /* camada 1: cards sobre o fundo */
-  --color-cream: #f6eedf;       /* texto e botões claros sobre oliva */
-  --color-parchment: #c4ad86;   /* divisórias e bordas de card */
-  --color-ghost: #bba57d;       /* contorno de elementos interativos */
+  /*
+    Escalas tonais das três cores (50 = mais claro, 900 = mais escuro).
+    A cor da Kat é o tom marcado com ★; os outros variam só a luminosidade,
+    mantendo o mesmo matiz. Isso dá respiro sem sair da paleta: seções
+    alternam entre sand-100/200/300, cards ganham um tom acima do fundo e
+    oliva/amarelo aparecem também em versões lavadas.
+  */
+  --color-sand-50:  #fbf7f0;
+  --color-sand-100: #f3eadb;
+  --color-sand-200: #e8dac2;
+  --color-sand-300: #d8c3a0;    /* ★ Desert Sand */
+  --color-sand-400: #c4ad86;
+  --color-sand-500: #ad9468;
+  --color-sand-600: #8f7750;
+  --color-sand-700: #6f5c3d;
+  --color-sand-800: #4f422c;
+  --color-sand-900: #30281b;
+
+  --color-olive-50:  #f3f3ea;
+  --color-olive-100: #e5e6d3;
+  --color-olive-200: #d6d6b8;
+  --color-olive-300: #b4b590;
+  --color-olive-400: #8a8c66;
+  --color-olive-500: #707349;
+  --color-olive-600: #5b5e3c;   /* ★ Olive Drab */
+  --color-olive-700: #4a4d30;
+  --color-olive-800: #3a3c25;
+  --color-olive-900: #26281a;
+
+  --color-sun-50:  #fffaea;
+  --color-sun-100: #fff3c4;
+  --color-sun-200: #ffe684;
+  --color-sun-300: #ffdc4f;
+  --color-sun-400: #ffd21f;     /* ★ Signal Yellow */
+  --color-sun-500: #ecbd00;
+  --color-sun-600: #c49a00;
+  --color-sun-700: #826500;
+  --color-sun-800: #5e4900;
+  --color-sun-900: #3d2f00;
+
+  /* Superfícies (nomes semânticos apontam para a escala) */
+  --color-sand: var(--color-sand-300);        /* fundo base (60%) */
+  --color-sand-light: var(--color-sand-200);  /* camada 1: cards sobre o fundo */
+  --color-cream: #f6eedf;                     /* texto e botões claros sobre oliva */
+  --color-parchment: var(--color-sand-400);   /* divisórias e bordas de card */
+  --color-ghost: #bba57d;                     /* contorno de elementos interativos */
 
   /* Texto */
   --color-ink: #2a2a1c;
@@ -19,19 +59,19 @@
   --color-muted: #6f6a50;
 
   /* Marca (30%) */
-  --color-olive: #5b5e3c;       /* Olive Drab */
-  --color-olive-dark: #4a4d30;
-  --color-olive-deep: #3a3c25;
-  --color-sage: #8a8c66;
-  --color-sage-light: #d6d6b8;  /* texto secundário sobre oliva */
+  --color-olive: var(--color-olive-600);
+  --color-olive-dark: var(--color-olive-700);
+  --color-olive-deep: var(--color-olive-800);
+  --color-sage: var(--color-olive-400);
+  --color-sage-light: var(--color-olive-200); /* texto secundário sobre oliva */
 
   /* Destaque (10%). O amarelo puro some sobre a areia como cor de texto;
      `sun-deep` é a versão escura para texto e números sobre o fundo
      (3,2:1, usada só em tamanhos grandes ou com peso). */
-  --color-sun: #ffd21f;         /* Signal Yellow */
-  --color-sun-strong: #ecbd00;  /* hover e traços decorativos sobre a areia */
-  --color-sun-deep: #826500;    /* texto de destaque sobre a areia */
-  --color-sun-wash: #f3e3a6;    /* fundo de etiquetas */
+  --color-sun: var(--color-sun-400);
+  --color-sun-strong: var(--color-sun-500);   /* hover e traços decorativos sobre a areia */
+  --color-sun-deep: var(--color-sun-700);     /* texto de destaque sobre a areia */
+  --color-sun-wash: var(--color-sun-100);     /* fundo de etiquetas */
 
   --color-error: #ba1a1a;
 
@@ -84,7 +124,7 @@
 @utility eyebrow { @apply text-xs font-semibold uppercase leading-4 tracking-[0.12em]; }
 
 /* Cartão (camada 1): aveia com borda pergaminho e raio de 1rem. */
-@utility card { @apply rounded-2xl border border-parchment bg-sand-light; }
+@utility card { @apply rounded-2xl border border-sand-400/70 bg-sand-100; }
 /* Cartão que se eleva de leve ao passar o mouse. */
 @utility card-lift { @apply transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-soft; }
 

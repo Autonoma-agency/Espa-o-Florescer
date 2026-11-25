@@ -5,13 +5,13 @@ useReveal(el)
 </script>
 
 <template>
-  <section ref="el" class="px-page bg-sand py-28 max-sm:py-16">
+  <section ref="el" class="px-page bg-sand-100 py-28 max-sm:py-16">
     <FillTitle :text="block.title" />
     <div class="mt-16 grid gap-6 md:grid-cols-2">
       <article
         v-for="plan in block.plans" :key="plan.id" data-reveal
         class="card-lift flex flex-col rounded-3xl border p-10 max-sm:p-7"
-        :class="plan.highlight ? 'border-olive bg-olive text-cream' : 'border-parchment bg-sand-light text-ink'"
+        :class="plan.highlight ? 'border-olive bg-olive text-cream' : 'border-sand-300 bg-sand-50 text-ink'"
       >
         <h2 class="eyebrow" :class="plan.highlight ? 'text-sage-light' : 'text-olive'">{{ plan.name }}</h2>
         <p class="mt-4 font-serif text-[clamp(1.75rem,3vw,2.5rem)] italic leading-tight" :class="plan.highlight ? 'text-sun' : 'text-sun-deep'">{{ plan.price }}</p>

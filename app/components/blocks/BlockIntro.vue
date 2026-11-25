@@ -98,7 +98,7 @@ onMounted(() => {
         <!-- Cartão com a árvore da logo, nome e CRP. -->
         <div data-move="22" class="absolute bottom-[8%] right-[-12%]">
           <div class="flex items-center gap-3 rounded-2xl bg-cream/95 py-3 pl-3 pr-5 shadow-[0_16px_32px_-10px_rgba(31,28,16,.4)] backdrop-blur">
-            <span class="grid size-11 place-items-center rounded-xl bg-sand-light">
+            <span class="grid size-11 place-items-center rounded-xl bg-sun-100">
               <img src="/logo-arvore.svg" alt="" class="h-8 w-auto">
             </span>
             <span class="leading-tight">

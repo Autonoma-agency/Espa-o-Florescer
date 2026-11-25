@@ -68,7 +68,7 @@ onBeforeUnmount(() => tween?.kill())
     <div ref="link" @mouseenter="enter" @mouseleave="leave" @focusin="enter" @focusout="leave">
     <NuxtLink
       :to="block.cta.to" :target="block.cta.target"
-      class="group relative block overflow-hidden rounded-3xl border border-parchment bg-sand-light focus-visible:outline-offset-4"
+      class="group relative block overflow-hidden rounded-3xl border border-sun-200 bg-sun-50 focus-visible:outline-offset-4"
     >
       <!-- Camada base (clara) e camada oliva por cima, recortada pelo círculo. -->
       <div
