@@ -1,0 +1,15 @@
+<script setup lang="ts">
+defineProps<{ block: { eyebrow: string, text: string, cta?: { label: string, to: string, target?: string } } }>()
+const el = ref<HTMLElement | null>(null)
+useReveal(el)
+</script>
+
+<template>
+  <section ref="el" class="px-page grid gap-10 bg-olive py-28 text-cream md:grid-cols-[1fr_3fr] max-sm:py-16">
+    <p data-reveal class="eyebrow text-sage-light">{{ block.eyebrow }}</p>
+    <div>
+      <FillTitle tag="p" plain :text="block.text" class="max-w-[30ch] font-serif text-[clamp(1.625rem,3.2vw,2.625rem)] font-light leading-[1.28] tracking-[-0.015em]" />
+      <NuxtLink v-if="block.cta" data-reveal :to="block.cta.to" :target="block.cta.target" class="btn btn-outline-on-dark mt-10">{{ block.cta.label }}</NuxtLink>
+    </div>
+  </section>
+</template>

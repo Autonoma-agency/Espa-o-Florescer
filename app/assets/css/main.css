@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+/*
+  Paleta escolhida pela Katarine (regra 60/30/10):
+  60% Desert Sand (#d8c3a0) no fundo, 30% Olive Drab (#5b5e3c) nas faixas,
+  arco e rodapé, 10% Signal Yellow (#ffd21f) nos botões e destaques.
+*/
+@theme {
+  /* Superfícies */
+  --color-sand: #d8c3a0;        /* fundo base (60%) */
+  --color-sand-light: #e4d4b8;  /* camada 1: cards sobre o fundo */
+  --color-cream: #f6eedf;       /* texto e botões claros sobre oliva */
+  --color-parchment: #c4ad86;   /* divisórias e bordas de card */
+  --color-ghost: #bba57d;       /* contorno de elementos interativos */
+
+  /* Texto */
+  --color-ink: #2a2a1c;
+  --color-bark: #4e4a33;
+  --color-muted: #6f6a50;
+
+  /* Marca (30%) */
+  --color-olive: #5b5e3c;       /* Olive Drab */
+  --color-olive-dark: #4a4d30;
+  --color-olive-deep: #3a3c25;
+  --color-sage: #8a8c66;
+  --color-sage-light: #d6d6b8;  /* texto secundário sobre oliva */
+
+  /* Destaque (10%). O amarelo puro some sobre a areia como cor de texto;
+     `sun-deep` é a versão escura para texto e números sobre o fundo
+     (3,2:1, usada só em tamanhos grandes ou com peso). */
+  --color-sun: #ffd21f;         /* Signal Yellow */
+  --color-sun-strong: #ecbd00;  /* hover e traços decorativos sobre a areia */
+  --color-sun-deep: #826500;    /* texto de destaque sobre a areia */
+  --color-sun-wash: #f3e3a6;    /* fundo de etiquetas */
+
+  --color-error: #ba1a1a;
+
+  /* Fraunces com o eixo SOFT no máximo: serifa de cantos arredondados, mais
+     orgânica que uma serifada de jornal. */
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-serif--font-variation-settings: "SOFT" 100;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 8px 24px -4px rgba(43, 38, 33, 0.06), 0 2px 6px -1px rgba(43, 38, 33, 0.03);
+}
+
+@layer base {
+  html { background: var(--color-sand); }
+  body { @apply bg-sand font-sans text-ink antialiased; }
+  ::selection { background: var(--color-sun); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-olive); outline-offset: 3px; }
+  p { text-wrap: pretty; }
+
+  /* Conteúdo das seções acima da trepadeira do scroll (ScrollVine, z-index 1). */
+  main section > * { position: relative; z-index: 2; }
+
+  /* Perguntas do FAQ abrem e fecham com altura animada (onde há suporte). */
+  :root { interpolate-size: allow-keywords; }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: block-size .5s cubic-bezier(.22, 1, .36, 1), opacity .4s ease, content-visibility .5s allow-discrete;
+  }
+  details[open]::details-content { block-size: auto; opacity: 1; }
+}
+
+/* Tailwind 4: classes próprias reutilizáveis via @apply precisam ser @utility. */
+
+/* Margens do grid (1.25rem no mobile, 2.5rem no desktop) com o conteúdo
+   limitado a 1200px, sem perder o fundo de ponta a ponta da seção. */
+@utility px-page {
+  padding-inline: max(clamp(1.25rem, 4vw, 2.5rem), calc((100% - 1200px) / 2));
+}
+
+/* Títulos editoriais em Fraunces (peso leve nos tamanhos grandes);
+   corpo em Plus Jakarta Sans. */
+@utility h1 { @apply font-serif text-[clamp(3rem,7.2vw,6rem)] leading-[1.02] font-light tracking-[-0.035em] text-balance; }
+@utility h2 { @apply font-serif text-[clamp(2.125rem,4.8vw,3.75rem)] leading-[1.08] font-light tracking-[-0.025em] text-balance; }
+@utility h3 { @apply font-serif text-[clamp(1.3125rem,2.1vw,1.6875rem)] leading-[1.28] font-normal tracking-[-0.01em] text-balance; }
+@utility quote { @apply font-serif text-xl leading-[1.45] font-light italic; }
+@utility body-2 { @apply text-lg leading-[1.75rem]; }
+@utility body-3 { @apply text-sm leading-[1.375rem]; }
+@utility eyebrow { @apply text-xs font-semibold uppercase leading-4 tracking-[0.12em]; }
+
+/* Cartão (camada 1): aveia com borda pergaminho e raio de 1rem. */
+@utility card { @apply rounded-2xl border border-parchment bg-sand-light; }
+/* Cartão que se eleva de leve ao passar o mouse. */
+@utility card-lift { @apply transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-soft; }
+
+@utility chip { @apply inline-flex items-center rounded-full bg-sun-wash px-3 py-1 text-xs font-semibold text-sun-deep; }
+
+/*
+  Botões: no hover, um círculo amarelo-claro (--btn-fill) nasce no ponto onde
+  o mouse entrou e cresce até cobrir o botão; ao sair, encolhe para o ponto de
+  saída. O plugin btn-fill.client.ts define --x, --y (ponto) e --d (diâmetro
+  que cobre o botão a partir dali). O círculo fica atrás do texto (isolation).
+*/
+@utility btn {
+  @apply relative isolate inline-flex items-center gap-2 overflow-hidden rounded-lg border-[1.5px] px-5 py-3 text-sm font-semibold tracking-[0.01em] transition-[color,border-color,box-shadow] duration-300 ease-out hover:shadow-soft active:scale-[0.98];
+  --btn-fill: #ffe684;
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: var(--x, 50%);
+    top: var(--y, 50%);
+    width: var(--d, 300%);
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: var(--btn-fill);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform .6s cubic-bezier(.5, 0, .25, 1);
+    pointer-events: none;
+  }
+  &:hover::before, &:focus-visible::before { transform: translate(-50%, -50%) scale(1); }
+  &:disabled { @apply cursor-not-allowed opacity-40; }
+}
+/* Cores de repouso iguais às de antes; no hover o texto fica escuro para ler sobre o amarelo-claro. */
+@utility btn-primary { @apply border-olive bg-olive text-cream hover:border-sun hover:text-ink focus-visible:text-ink; }
+/* Amarelo com texto escuro: contraste alto (10:1). */
+@utility btn-warm { @apply border-sun bg-sun text-ink; }
+@utility btn-outline { @apply border-olive bg-transparent text-olive hover:border-sun hover:text-ink focus-visible:text-ink; }
+/* Variações para fundos oliva. */
+@utility btn-on-dark { @apply border-cream bg-cream text-olive-deep hover:border-sun hover:text-ink focus-visible:text-ink; }
+@utility btn-outline-on-dark { @apply border-cream/40 text-cream hover:border-sun hover:text-ink focus-visible:text-ink; }
+
+/* Transição de página (Nuxt pageTransition). */
+.fade-enter-active, .fade-leave-active { transition: opacity .4s ease, transform .5s cubic-bezier(.22, 1, .36, 1); }
+.fade-enter-from { opacity: 0; transform: translateY(12px); }
+.fade-leave-to { opacity: 0; transform: translateY(-8px); }
+
+/*
+  Botânica (BotanicFlower, HeroGarden, ScrollVine): tudo nasce fechado e abre
+  quando um ancestral recebe `.is-on`. `--d` é o atraso da peça e `--i` a
+  ordem da pétala. As peças crescem a partir da própria base (fill-box).
+*/
+.bloom [data-petal],
+.bloom [data-center],
+.bloom-leaf {
+  transform-box: fill-box;
+  transform: scale(0);
+  transition: transform .95s cubic-bezier(.34, 1.45, .64, 1);
+  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 55ms);
+}
+.bloom [data-petal] { transform-origin: 50% 100%; }
+.bloom [data-center] { transform-origin: 50% 50%; }
+.bloom-leaf { transform-origin: 0% 50%; transition-delay: var(--d, 0ms); }
+.bloom-stem {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.7s cubic-bezier(.65, 0, .35, 1) var(--d, 0ms);
+}
+.bloom-arch {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(0);
+  transition: transform 1.2s cubic-bezier(.22, 1, .36, 1);
+}
+.is-on .bloom [data-petal],
+.is-on .bloom [data-center],
+.is-on .bloom-leaf { transform: scale(1); }
+.is-on .bloom-stem { stroke-dashoffset: 0; }
+.is-on .bloom-arch { transform: scaleY(1); }
+
+/* Balanço contínuo das hastes do jardim, como numa brisa. */
+.sway { animation: sway 7s ease-in-out infinite alternate; }
+@keyframes sway {
+  from { transform: rotate(-1.1deg); }
+  to { transform: rotate(1.3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom [data-petal], .bloom [data-center], .bloom-leaf, .bloom-stem, .bloom-arch { transition: none; }
+  .sway { animation: none; }
+  .fade-enter-active, .fade-leave-active { transition: none; }
+  .btn::before { transition: none; }
+  details::details-content { transition: none; }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
