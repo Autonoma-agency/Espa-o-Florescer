@@ -152,7 +152,7 @@ export const pages: Record<string, { seo: { title: string, description: string }
         __typename: 'BlockSpecsRecord',
         id: 'horarios',
         title: 'Horários de *atendimento*',
-        text: 'Dias e horários em que atendo, presencial ou online. Sempre com horário marcado: os horários livres mudam a cada semana.',
+        text: 'Dias e horários em que atendo, presencial ou online. Sempre com horário marcado.',
         rows: [
           ['Segunda', '09h às 19h'],
           ['Terça', '08h às 19h'],
