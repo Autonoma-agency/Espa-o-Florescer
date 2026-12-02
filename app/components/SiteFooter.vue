@@ -23,7 +23,7 @@ const year = new Date().getFullYear()
             <span class="font-serif text-3xl font-medium leading-[1.05] tracking-[-0.01em]">Espaço<br>Florescer</span>
           </span>
           <p class="mt-6 max-w-xs text-sm leading-relaxed text-cream/70">
-            Psicoterapia para crianças, adolescentes e adultos, presencial em Praia Grande ou online.
+            Psicoterapia para adolescentes e adultos, presencial em Praia Grande ou online.
           </p>
         </div>
       </div>

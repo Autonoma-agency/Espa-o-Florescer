@@ -43,14 +43,14 @@ export const pages: Record<string, { seo: { title: string, description: string }
   home: {
     seo: {
       title: 'Psicóloga em Praia Grande',
-      description: 'Katarine Santiago, psicóloga (CRP 06/109865). Terapia Cognitivo-Comportamental para crianças, adolescentes e adultos, presencial em Praia Grande (Boqueirão) ou online.',
+      description: 'Katarine Santiago, psicóloga (CRP 06/109865). Terapia Cognitivo-Comportamental para adolescentes e adultos, presencial em Praia Grande (Boqueirão) ou online.',
     },
     blocks: [
       {
         __typename: 'BlockHeroRecord',
         id: 'hero',
         title: 'Pode chegar *sem saber explicar*',
-        subtitle: 'Katarine Santiago, psicóloga em Praia Grande e online. Atendo crianças, adolescentes e adultos: um espaço para compreender o que você sente e construir maneiras mais saudáveis de lidar com as dificuldades.',
+        subtitle: 'Katarine Santiago, psicóloga em Praia Grande e online. Atendo adolescentes e adultos: um espaço para compreender o que você sente e construir maneiras mais saudáveis de lidar com as dificuldades.',
         eyebrow: 'Psicologia · TCC',
         cta: whatsappCta('Conversar pelo WhatsApp'),
         secondaryCta: { label: 'Conheça meu trabalho', to: '/sobre' },
@@ -66,14 +66,32 @@ export const pages: Record<string, { seo: { title: string, description: string }
         items: [
           { id: 'g1', title: '“Minha cabeça não para.”', text: 'Penso em tudo o tempo inteiro, me preocupo demais e não consigo relaxar.' },
           { id: 'g2', title: '“Estou cansada de dar conta de tudo.”', text: 'Cuido de todo mundo e sinto que nunca faço o suficiente.' },
-          { id: 'g3', title: '“Já tentei de tudo e não sei o que fazer.”', text: 'Não sei mais como lidar com o que estou sentindo, ou com o comportamento do meu filho.' },
+          { id: 'g3', title: '“Já tentei de tudo e não sei o que fazer.”', text: 'Não sei mais como lidar com o que estou sentindo.' },
         ],
       },
       {
+        // As quatro demandas foram informadas pela Katarine.
+        __typename: 'BlockTopicsRecord',
+        id: 'demandas',
+        eyebrow: 'Principais demandas',
+        title: 'O que podemos *trabalhar juntos*',
+        items: [
+          { id: 'd1', title: 'Ansiedade', text: 'Preocupações constantes, pensamentos acelerados e dificuldade para relaxar.' },
+          { id: 'd2', title: 'Autoestima', text: 'Autocrítica, insegurança e a sensação de nunca ser o suficiente.' },
+          { id: 'd3', title: 'Sobrecarga', text: 'Cansaço de dar conta de tudo e dificuldade para cuidar de si.' },
+          { id: 'd4', title: 'Dificuldades nos relacionamentos', text: 'Conflitos, dificuldade para se comunicar ou para colocar limites.' },
+        ],
+      },
+      {
+        // Texto enviado pela Katarine: a primeira frase em destaque, o resto em parágrafos.
         __typename: 'BlockAboutRecord',
         id: 'about',
         eyebrow: 'Como eu trabalho',
-        text: 'Acredito em uma terapia que vai além de ouvir. Com a Terapia Cognitivo-Comportamental, de forma próxima e participativa, você não sai da sessão só tendo falado dos problemas: compreende melhor o que vive e desenvolve recursos para enfrentá-los.',
+        text: 'Acredito em uma psicoterapia acolhedora, colaborativa e fundamentada na ciência.',
+        paragraphs: [
+          'Por meio da Terapia Cognitivo-Comportamental (TCC), trabalhamos na compreensão da relação entre pensamentos, emoções e comportamentos, identificando padrões que podem contribuir para o sofrimento emocional.',
+          'O processo terapêutico busca desenvolver recursos para lidar com as dificuldades da vida, fortalecer a autonomia, ampliar o autoconhecimento e construir mudanças significativas, respeitando a história, as necessidades e o tempo de cada pessoa.',
+        ],
         cta: { label: 'Conhecer o atendimento', to: '/atendimento' },
       },
       {
@@ -84,7 +102,7 @@ export const pages: Record<string, { seo: { title: string, description: string }
         items: [
           { id: 'n1', source: 'Sem julgamento', title: 'Você não precisa ter as palavras certas', excerpt: 'A terapia não é um lugar de julgamento. A gente começa de onde você está.' },
           { id: 'n2', source: 'Em conjunto', title: 'Um processo construído a dois', excerpt: 'Não existem respostas prontas. Existem caminhos que construímos juntos, com participação, tempo e respeito ao seu jeito.' },
-          { id: 'n3', source: 'Crianças e adolescentes', title: 'A família faz parte do cuidado', excerpt: 'No atendimento infantil, entendo o contexto da família e oriento os responsáveis, respeitando as necessidades de cada criança.' },
+          { id: 'n3', source: 'Na prática', title: 'Um encontro por semana', excerpt: 'As sessões acontecem uma vez por semana e duram 50 minutos.' },
         ],
       },
       {
@@ -99,7 +117,7 @@ export const pages: Record<string, { seo: { title: string, description: string }
   atendimento: {
     seo: {
       title: 'Atendimento',
-      description: 'Psicoterapia presencial em Praia Grande (Boqueirão) ou online, para crianças, adolescentes e adultos. Horários de segunda a sábado.',
+      description: 'Psicoterapia presencial em Praia Grande (Boqueirão) ou online, para adolescentes e adultos. Horários de segunda a sábado.',
     },
     blocks: [
       {
@@ -117,14 +135,14 @@ export const pages: Record<string, { seo: { title: string, description: string }
             id: 'presencial',
             name: 'Presencial',
             price: 'Praia Grande · Boqueirão',
-            features: ['Crianças, adolescentes e adultos', 'Orientação aos responsáveis no atendimento infantil', 'R. Fumio Miyazi, 141 · Boqueirão (Ed. Meridian Prime Offices)'],
+            features: ['Adolescentes e adultos', 'Orientação aos responsáveis no atendimento de adolescentes', 'R. Fumio Miyazi, 141 · Boqueirão (Ed. Meridian Prime Offices)'],
             cta: whatsappCta('Agendar presencial'),
           },
           {
             id: 'online',
             name: 'Online',
             price: 'De onde você estiver',
-            features: ['Mesma abordagem e cuidado do presencial', 'Crianças, adolescentes e adultos', 'Sem deslocamento na sua rotina'],
+            features: ['Mesma abordagem e cuidado do presencial', 'Adolescentes e adultos', 'Sem deslocamento na sua rotina'],
             cta: whatsappCta('Agendar online'),
             highlight: true,
           },
@@ -133,7 +151,8 @@ export const pages: Record<string, { seo: { title: string, description: string }
       {
         __typename: 'BlockSpecsRecord',
         id: 'horarios',
-        title: 'Horários',
+        title: 'Horários de *atendimento*',
+        text: 'Dias e horários em que atendo, presencial ou online. Sempre com horário marcado: os horários livres mudam a cada semana.',
         rows: [
           ['Segunda', '09h às 19h'],
           ['Terça', '08h às 19h'],
@@ -166,7 +185,7 @@ export const pages: Record<string, { seo: { title: string, description: string }
   sobre: {
     seo: {
       title: 'Sobre',
-      description: 'Katarine Santiago, psicóloga (CRP 06/109865) em Praia Grande. Terapia Cognitivo-Comportamental para crianças, adolescentes e adultos.',
+      description: 'Katarine Santiago, psicóloga (CRP 06/109865) em Praia Grande. Terapia Cognitivo-Comportamental para adolescentes e adultos.',
     },
     blocks: [
       {
@@ -177,7 +196,7 @@ export const pages: Record<string, { seo: { title: string, description: string }
         eyebrow: 'Prazer',
         title: 'Sou a *Katarine*',
         paragraphs: [
-          'Psicóloga (CRP 06/109865), atendo crianças, adolescentes e adultos com a Terapia Cognitivo-Comportamental, no consultório em Praia Grande ou online.',
+          'Psicóloga (CRP 06/109865), atendo adolescentes e adultos com a Terapia Cognitivo-Comportamental, no consultório em Praia Grande ou online.',
           'Acredito em uma terapia próxima e participativa, construída em conjunto, no seu tempo e com respeito ao seu jeito. Um espaço para compreender o que você sente e encontrar maneiras mais saudáveis de lidar com as dificuldades.',
         ],
         // Foto diferente da do hero da home (hero-kat.webp), cortada na cintura
@@ -200,7 +219,7 @@ export const pages: Record<string, { seo: { title: string, description: string }
         items: [
           { id: 't1', source: 'Compreender', title: 'Entender o que você sente', excerpt: 'Olhamos juntos a relação entre o que você pensa, sente e faz no dia a dia.' },
           { id: 't2', source: 'Construir', title: 'Desenvolver recursos', excerpt: 'Em vez de só falar dos problemas, construímos maneiras mais saudáveis de lidar com eles.' },
-          { id: 't3', source: 'Família', title: 'Incluir quem cuida', excerpt: 'Com crianças e adolescentes, os responsáveis participam e recebem orientação.' },
+          { id: 't3', source: 'Fortalecer', title: 'Ganhar autonomia', excerpt: 'Ampliamos o autoconhecimento e construímos mudanças significativas, respeitando a sua história e o seu tempo.' },
         ],
       },
       {
@@ -212,8 +231,9 @@ export const pages: Record<string, { seo: { title: string, description: string }
         items: [
           { q: 'Preciso saber explicar o que estou sentindo?', a: 'Não. Muita gente chega sem conseguir nomear o que está acontecendo. Entender isso faz parte do processo, e a gente começa de onde você está.' },
           { q: 'O que é a Terapia Cognitivo-Comportamental?', a: 'É uma abordagem estruturada e fundamentada em evidências científicas. Ela ajuda a entender a relação entre pensamentos, emoções e comportamentos e a construir estratégias para lidar com as dificuldades.' },
-          { q: 'Você atende crianças e adolescentes?', a: 'Sim. Atendo crianças, adolescentes e adultos. No atendimento infantil, os responsáveis também participam: entender o contexto familiar e orientar a família faz parte do cuidado.' },
-          { q: 'Como saber se meu filho precisa de ajuda?', a: 'Nem toda mudança de comportamento é um problema, e nem sempre é fácil saber se é parte do desenvolvimento. Se algo persiste e preocupa, vale conversar. Juntos, entendemos o que está acontecendo e avaliamos se a terapia faz sentido.' },
+          { q: 'Como funcionam as sessões?', a: 'As sessões acontecem uma vez por semana e têm duração de 50 minutos.' },
+          { q: 'Qual público você atende?', a: 'Atendo adolescentes e adultos. No atendimento de adolescentes, os responsáveis também participam e recebem orientação.' },
+          { q: 'Como saber se meu filho adolescente precisa de ajuda?', a: 'Nem toda mudança de comportamento é um problema, e nem sempre é fácil saber se é parte do desenvolvimento. Se algo persiste e preocupa, vale conversar. Juntos, entendemos o que está acontecendo e avaliamos se a terapia faz sentido.' },
           { q: 'Quanto tempo dura a terapia?', a: 'Depende de cada pessoa. A terapia é um processo construído em conjunto, que pede participação, tempo e respeito à sua individualidade.' },
           { q: 'Como funciona o atendimento online?', a: 'Segue a mesma abordagem e o mesmo cuidado do presencial, de onde você estiver. Os detalhes são combinados pelo WhatsApp.' },
           { q: 'Onde fica o consultório?', a: 'No Edifício Meridian Prime Offices: R. Fumio Miyazi, 141, Boqueirão, Praia Grande - SP (CEP 11701-160).' },

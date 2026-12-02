@@ -11,6 +11,9 @@ import type { FlowerStyle, Point } from '~/utils/botanic'
 
 interface Leaf { x: number, y: number, rotate: number, scale: number }
 interface Flower { x: number, y: number, scale: number, style: FlowerStyle }
+// `btn`: caixa de um botão (.btn). Flores fixas desviam dele, mas a flor da
+// ponta não encolhe por cima dele e a máscara não apaga o caule (o botão é opaco).
+interface Box { l: number, t: number, r: number, b: number, btn?: boolean }
 
 const FLOWERS: FlowerStyle[] = [
   { petals: 8, shape: 'long', color: '#ffd21f', center: '#99801b' },
@@ -33,12 +36,58 @@ const root = ref<HTMLElement | null>(null)
 const path = ref<SVGPathElement | null>(null)
 const size = reactive({ w: 0, h: 0 })
 const model = shallowRef<{ d: string, leaves: Leaf[], flowers: Flower[] }>({ d: '', leaves: [], flowers: [] })
+// Caixas das linhas de texto (px do container). Usadas para a flor da ponta
+// desbotar, para as flores fixas não nascerem atrás do texto e para a máscara
+// que apaga o caule e as folhas por trás do texto.
+const textBoxes = shallowRef<Box[]>([])
+// A máscara usa blocos (linhas próximas unidas): o caule some no começo do
+// bloco de texto e só volta no fim, em vez de reaparecer entre parágrafos.
+const maskBoxes = computed(() => mergeBlocks(textBoxes.value.filter(b => !b.btn)))
+
+// Borda da máscara: FADE_LAYERS retângulos de FADE px até 0 px de folga em
+// volta do bloco. Cada um tira FADE_STEP do que sobrou; juntos deixam ~8%.
+const FADE = 72
+const FADE_LAYERS = 16
+const FADE_STEP = 1 - 0.08 ** (1 / FADE_LAYERS)
+const FADE_PADS = Array.from({ length: FADE_LAYERS }, (_, k) => Math.round(FADE * (1 - k / (FADE_LAYERS - 1))))
+
+// Distância vertical máxima entre linhas para contarem como o mesmo bloco
+// (cobre o espaço entre título e parágrafos de uma mesma seção).
+const BLOCK_GAP = 96
+
+function mergeBlocks(boxes: Box[]) {
+  const blocks: Box[] = []
+  for (const b of [...boxes].sort((p, q) => p.t - q.t)) {
+    const hit = blocks.find(k => b.t - k.b < BLOCK_GAP && b.b > k.t - BLOCK_GAP && b.l < k.r && b.r > k.l)
+    if (hit) {
+      hit.l = Math.min(hit.l, b.l)
+      hit.r = Math.max(hit.r, b.r)
+      hit.t = Math.min(hit.t, b.t)
+      hit.b = Math.max(hit.b, b.b)
+    }
+    else {
+      blocks.push({ ...b })
+    }
+  }
+  return blocks
+}
 const tip = ref<HTMLElement | null>(null)
 const route = useRoute()
+const maskId = `vine-mask-${useId()}`
+
+// Raio aproximado de uma flor fixa (pétala longa = 32 unidades) + folga.
+const FLOWER_R = 34
+const FLOWER_PAD = 14
+
+function circleHits(boxes: Box[], x: number, y: number, rad: number) {
+  return boxes.some(b => x + rad > b.l && x - rad < b.r && y + rad > b.t && y - rad < b.b)
+}
 
 // Curvas em S de uma margem à outra, sempre descendo (y monotônico).
 // `start`: ponto de partida (em px do container), quando a página define um.
-function build(w: number, h: number, start?: Point) {
+// `boxes`: linhas de texto; flores fixas que cairiam sobre elas são puxadas
+// para trás ao longo da curva ou, sem espaço livre, omitidas.
+function build(w: number, h: number, start?: Point, boxes: Box[] = []) {
   const vh = window.innerHeight
   const mobile = w < 768
   const rnd = seededRandom(7)
@@ -74,7 +123,14 @@ function build(w: number, h: number, start?: Point) {
       const at = cubicAt(curve, t)
       leaves.push({ x: at.x, y: at.y, rotate: at.angle + ((i + j) % 2 ? 58 : -58), scale: (mobile ? 0.6 : 0.85) + rnd() * 0.3 })
     })
-    flowers.push({ x: to[0], y: to[1], scale: (mobile ? 0.7 : 1.05) + rnd() * 0.35, style: FLOWERS[i % FLOWERS.length]! })
+    const scale = (mobile ? 0.7 : 1.05) + rnd() * 0.35
+    const rad = FLOWER_R * scale + FLOWER_PAD
+    for (const t of [1, 0.92, 0.84, 0.76, 0.68, 0.6, 0.52, 0.44]) {
+      const at = cubicAt(curve, t)
+      if (circleHits(boxes, at.x, at.y, rad)) continue
+      flowers.push({ x: at.x, y: at.y, scale, style: FLOWERS[i % FLOWERS.length]! })
+      break
+    }
   })
   return { d, leaves, flowers }
 }
@@ -96,31 +152,47 @@ onMounted(() => {
   let tipAt = 0
   let spin = 0
   let spinTarget = 0
-  // Caixas das linhas de texto da página (em px do container): quando a flor
-  // passa por cima de uma delas, ela desbota e encolhe para não atrapalhar a
-  // leitura. Recalculadas a cada rebuild (resize, troca de página).
-  let textBoxes: { l: number, t: number, r: number, b: number }[] = []
+  // Quando a flor da ponta passa por cima de uma linha de texto, ela desbota e
+  // encolhe para não atrapalhar a leitura. Caixas recalculadas a cada rebuild
+  // (resize, troca de página).
   let overText = false
 
   function collectText() {
     const box = el.getBoundingClientRect()
     const range = document.createRange()
-    textBoxes = []
+    const boxes: Box[] = []
     const nodes = document.querySelectorAll('main :is(h1, h2, h3, h4, p, li, dt, dd, blockquote, summary, a, .eyebrow)')
     for (const node of nodes) {
       if (!node.textContent?.trim()) continue
+      const btn = node.matches('.btn')
+      // Desconta os translates das animações (reveal/parallax do GSAP, que
+      // escreve o transform inline) para medir a posição final do texto, não a
+      // do meio da animação. Translates fixos de classe CSS são mantidos.
+      let dx = 0
+      let dy = 0
+      for (let n: HTMLElement | null = node as HTMLElement; n && n !== document.body; n = n.parentElement) {
+        if (!n.style?.transform) continue
+        const tf = getComputedStyle(n).transform
+        if (!tf || tf === 'none') continue
+        const m = new DOMMatrixReadOnly(tf)
+        dx += m.m41
+        dy += m.m42
+      }
       range.selectNodeContents(node)
       for (const r of range.getClientRects()) {
         if (r.width < 2 || r.height < 2) continue
-        textBoxes.push({ l: r.left - box.left, t: r.top - box.top, r: r.right - box.left, b: r.bottom - box.top })
+        boxes.push({ l: r.left - dx - box.left, t: r.top - dy - box.top, r: r.right - dx - box.left, b: r.bottom - dy - box.top, btn })
       }
     }
+    textBoxes.value = boxes
+    readBoxes = boxes.filter(b => !b.btn)
   }
+  let readBoxes: Box[] = []
 
   // A flor (círculo um pouco menor que a imagem) toca alguma linha de texto?
+  // Botões não contam: passar por cima de um CTA não atrapalha a leitura.
   function hitsText() {
-    const rad = (tip.value?.offsetWidth ?? 0) * 0.42
-    return textBoxes.some(b => tipX + rad > b.l && tipX - rad < b.r && tipY + rad > b.t && tipY - rad < b.b)
+    return circleHits(readBoxes, tipX, tipY, (tip.value?.offsetWidth ?? 0) * 0.42)
   }
 
   function layoutOffset(node: HTMLElement) {
@@ -146,7 +218,9 @@ onMounted(() => {
       const box = layoutOffset(el)
       start = [Math.round(a.x - box.x), Math.round(a.y - box.y)]
     }
-    model.value = build(size.w, size.h, start)
+    collectText()
+    // Flores fixas desviam dos blocos inteiros (o caule some ali) e dos botões.
+    model.value = build(size.w, size.h, start, [...maskBoxes.value, ...textBoxes.value.filter(b => b.btn)])
     // Com ponto de partida, a ponta começa nele com a página no topo.
     lead = start ? start[1] / window.innerHeight : LEAD
     await nextTick()
@@ -156,7 +230,6 @@ onMounted(() => {
     ys = pts.map(pt => pt.y)
     if (p) p.style.strokeDasharray = `${total}`
     items = [...el.querySelectorAll('[data-vine-item]')].map(node => ({ el: node, y: Number((node as HTMLElement).dataset.y) }))
-    collectText()
     lastTop = Number.NaN
   }
 
@@ -251,12 +324,29 @@ onMounted(() => {
 <template>
   <div ref="root" class="pointer-events-none absolute inset-0 z-[1] overflow-hidden" aria-hidden="true">
     <svg v-if="model.d" :width="size.w" :height="size.h" :viewBox="`0 0 ${size.w} ${size.h}`" class="block" fill="none">
-      <path ref="path" :d="model.d" stroke="#87815f" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="0 999999" />
-      <g
-        v-for="(leaf, i) in model.leaves" :key="`leaf-${i}`" data-vine-item :data-y="leaf.y"
-        :transform="`translate(${leaf.x} ${leaf.y}) rotate(${leaf.rotate}) scale(${leaf.scale})`"
-      >
-        <path class="bloom-leaf" :d="LEAF_PATH" fill="#87815f" />
+      <!--
+        Máscara: apaga quase todo o caule e as folhas atrás dos blocos de texto.
+        Camadas concêntricas de baixa opacidade somam um degradê suave na borda,
+        sem filtro de blur (caro com o traço sendo redesenhado a cada frame).
+      -->
+      <mask :id="maskId" maskUnits="userSpaceOnUse" x="0" y="0" :width="size.w" :height="size.h">
+        <rect :width="size.w" :height="size.h" fill="#fff" />
+        <template v-for="(b, i) in maskBoxes" :key="`block-${i}`">
+          <rect
+            v-for="pad in FADE_PADS" :key="pad"
+            :x="b.l - pad" :y="b.t - pad" :width="b.r - b.l + pad * 2" :height="b.b - b.t + pad * 2"
+            :rx="pad + 4" fill="#000" :fill-opacity="FADE_STEP"
+          />
+        </template>
+      </mask>
+      <g :mask="`url(#${maskId})`">
+        <path ref="path" :d="model.d" stroke="#87815f" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="0 999999" />
+        <g
+          v-for="(leaf, i) in model.leaves" :key="`leaf-${i}`" data-vine-item :data-y="leaf.y"
+          :transform="`translate(${leaf.x} ${leaf.y}) rotate(${leaf.rotate}) scale(${leaf.scale})`"
+        >
+          <path class="bloom-leaf" :d="LEAF_PATH" fill="#87815f" />
+        </g>
       </g>
       <g
         v-for="(flower, i) in model.flowers" :key="`flower-${i}`" data-vine-item :data-y="flower.y"

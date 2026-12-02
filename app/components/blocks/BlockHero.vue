@@ -156,8 +156,9 @@ onMounted(() => {
   <!-- Galeria de fotos do consultório: embaixo do copy no mobile, à direita no desktop
        (a foto aberta mostra a foto inteira, em pé, então precisa de altura). -->
   <section v-else-if="block.gallery?.length" ref="el" class="relative overflow-x-clip bg-sand pb-20 pt-4 md:pb-28 md:pt-8 lg:pt-6">
-    <div class="px-page lg:grid lg:grid-cols-[1fr_min(58vw,780px)] lg:items-end lg:gap-12">
-      <div class="flex flex-col gap-y-8 lg:pb-4">
+    <!-- Copy centrado na altura da galeria (preso embaixo, parecia caído). -->
+    <div class="px-page lg:grid lg:grid-cols-[1fr_min(58vw,780px)] lg:items-center lg:gap-12">
+      <div class="flex flex-col gap-y-8">
         <h1 class="h1 max-w-[13ch] text-ink">
           <template v-for="(w, i) in words" :key="i">
             <span class="-mx-[0.08em] -mb-[0.14em] inline-block overflow-hidden px-[0.08em] pb-[0.14em] align-bottom">

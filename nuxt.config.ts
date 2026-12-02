@@ -12,12 +12,16 @@ export default defineNuxtConfig({
     pageTransition: { name: 'fade', mode: 'out-in' },
     head: {
       htmlAttrs: { lang: 'pt-BR' },
-      titleTemplate: '%s | Katarine Santiago, Psicóloga',
+      // Nome do espaço primeiro: é o que aparece na aba, mesmo quando o título é cortado.
+      titleTemplate: 'Espaço Florescer | %s',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
         { name: 'theme-color', content: '#d8c3a0' },
       ],
       link: [
+        // Árvore da logo como ícone da aba (sem isso o navegador pedia /favicon.ico
+        // e mostrava o ícone em cache de outro projeto no mesmo localhost:3000).
+        { rel: 'icon', type: 'image/svg+xml', href: '/logo-arvore.svg' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap' },

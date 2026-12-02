@@ -14,6 +14,7 @@ import BlockContact from './blocks/BlockContact.vue'
 import BlockPhotos from './blocks/BlockPhotos.vue'
 import BlockIntro from './blocks/BlockIntro.vue'
 import BlockMap from './blocks/BlockMap.vue'
+import BlockTopics from './blocks/BlockTopics.vue'
 
 defineProps<{ blocks: any[] }>()
 
@@ -29,6 +30,7 @@ const registry: Record<string, Component> = {
   BlockPhotosRecord: BlockPhotos,
   BlockIntroRecord: BlockIntro,
   BlockMapRecord: BlockMap,
+  BlockTopicsRecord: BlockTopics,
 }
 </script>
 
