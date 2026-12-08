@@ -11,7 +11,8 @@
   de saída (para encolher).
 -->
 <script setup lang="ts">
-const props = defineProps<{ block: { title: string, text: string, cta: { label: string, to: string, target?: string } } }>()
+// `light`: fundo da seção na areia clara (para páginas cujo corpo é claro).
+const props = defineProps<{ block: { title: string, text: string, cta: { label: string, to: string, target?: string }, light?: boolean } }>()
 const { data: common } = await useCommon()
 const words = computed(() => splitEmphasis(props.block.title))
 
@@ -63,7 +64,7 @@ onBeforeUnmount(() => tween?.kill())
 </script>
 
 <template>
-  <section class="px-page bg-sand pb-28 pt-8 max-sm:pb-16">
+  <section class="px-page pb-28 pt-8 max-sm:pb-16" :class="block.light ? 'bg-sand-100' : 'bg-sand'">
     <!-- Eventos no wrapper (mesma caixa do link): ref de elemento, sem o componente NuxtLink no meio. -->
     <div ref="link" @mouseenter="enter" @mouseleave="leave" @focusin="enter" @focusout="leave">
     <NuxtLink

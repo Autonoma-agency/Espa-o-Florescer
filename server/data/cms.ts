@@ -79,7 +79,8 @@ export const pages: Record<string, { seo: { title: string, description: string }
           { id: 'd1', title: 'Ansiedade', text: 'Preocupações constantes, pensamentos acelerados e dificuldade para relaxar.' },
           { id: 'd2', title: 'Autoestima', text: 'Autocrítica, insegurança e a sensação de nunca ser o suficiente.' },
           { id: 'd3', title: 'Sobrecarga', text: 'Cansaço de dar conta de tudo e dificuldade para cuidar de si.' },
-          { id: 'd4', title: 'Dificuldades nos relacionamentos', text: 'Conflitos, dificuldade para se comunicar ou para colocar limites.' },
+          // Hífen opcional (U+00AD): só quebra quando a coluna não comporta a palavra inteira (celulares de 320px).
+          { id: 'd4', title: 'Dificuldades nos relaciona\u00ADmentos', text: 'Conflitos, dificuldade para se comunicar ou para colocar limites.' },
         ],
       },
       {
@@ -176,6 +177,7 @@ export const pages: Record<string, { seo: { title: string, description: string }
       {
         __typename: 'BlockContactRecord',
         id: 'a-contact',
+        light: true,
         title: 'Vamos ver um *horário?*',
         text: 'A disponibilidade muda ao longo da semana. Me chame no WhatsApp e vemos juntos o melhor horário para você.',
         cta: whatsappCta('Chamar no WhatsApp'),

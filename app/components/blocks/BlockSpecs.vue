@@ -44,8 +44,8 @@ const isToday = (day: string) => day.toLowerCase() === today.value
 </script>
 
 <template>
-  <section ref="el" class="px-page bg-sand pb-16 pt-16 max-sm:pb-8 max-sm:pt-10">
-    <div class="card grid gap-y-8 px-10 py-10 max-sm:px-5 max-sm:py-8">
+  <section ref="el" class="px-page bg-sand-100 pb-16 pt-16 max-sm:pb-8 max-sm:pt-10">
+    <div class="card !bg-sand-50 grid gap-y-8 px-10 py-10 max-sm:px-5 max-sm:py-8">
       <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
         <FillTitle :text="block.title" />
         <p v-if="block.text" data-reveal class="body-3 max-w-sm text-muted">{{ block.text }}</p>

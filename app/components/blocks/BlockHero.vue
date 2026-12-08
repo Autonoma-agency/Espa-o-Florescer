@@ -71,7 +71,16 @@ onMounted(() => {
           </span>{{ ' ' }}
         </template>
       </h1>
-      <p data-hero-fade class="body-2 mt-6 max-w-md text-cream/85 lg:max-w-[min(34rem,43vw)]">{{ block.subtitle }}</p>
+      <!-- lg: 38vw para o texto não passar por baixo do selo girando da foto (notebooks 1280×800). -->
+      <p data-hero-fade class="body-2 mt-6 max-w-md text-cream/85 lg:max-w-[min(34rem,38vw)] max-sm:mt-5 max-sm:text-base max-sm:leading-relaxed">{{ block.subtitle }}</p>
+      <!-- Abaixo de lg, os CTAs vêm logo depois do texto (na primeira tela),
+           sobre o verde; no desktop ficam na faixa do chão, mais abaixo. -->
+      <div data-hero-fade class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 lg:hidden">
+        <NuxtLink v-if="block.cta" :to="block.cta.to" :target="block.cta.target" class="btn btn-warm">{{ block.cta.label }} →</NuxtLink>
+        <NuxtLink v-if="block.secondaryCta" :to="block.secondaryCta.to" :target="block.secondaryCta.target" class="font-medium leading-none text-cream underline decoration-sun decoration-2 underline-offset-8 transition-colors hover:text-sun">
+          {{ block.secondaryCta.label }} →
+        </NuxtLink>
+      </div>
     </div>
 
     <!-- Fundo + buquê. No desktop fica atrás de tudo, preso na base do hero.
@@ -98,7 +107,7 @@ onMounted(() => {
       <span data-vine-start class="absolute left-0 top-[55%] size-0 lg:top-[68.2%]" />
     </div>
 
-    <div class="px-page relative z-10 bg-[#ecdfc9] py-8 lg:bg-transparent lg:pb-0 lg:pt-[clamp(1.5rem,3.4vw,3rem)] lg:pl-[max(9.6vw,calc((100%-1200px)/2))] lg:pr-0">
+    <div class="px-page relative z-10 bg-[#ecdfc9] py-8 max-lg:hidden lg:bg-transparent lg:pb-0 lg:pt-[clamp(1.5rem,3.4vw,3rem)] lg:pl-[max(9.6vw,calc((100%-1200px)/2))] lg:pr-0">
       <!-- Animação no grupo, não nos botões: o .btn tem transição de transform. -->
       <div data-hero-fade class="flex flex-wrap items-center gap-x-8 gap-y-4">
         <NuxtLink v-if="block.cta" :to="block.cta.to" :target="block.cta.target" class="btn btn-warm">{{ block.cta.label }} →</NuxtLink>
@@ -155,7 +164,7 @@ onMounted(() => {
 
   <!-- Galeria de fotos do consultório: embaixo do copy no mobile, à direita no desktop
        (a foto aberta mostra a foto inteira, em pé, então precisa de altura). -->
-  <section v-else-if="block.gallery?.length" ref="el" class="relative overflow-x-clip bg-sand pb-20 pt-4 md:pb-28 md:pt-8 lg:pt-6">
+  <section v-else-if="block.gallery?.length" ref="el" class="relative overflow-x-clip bg-sand-100 pb-20 pt-4 md:pb-28 md:pt-8 lg:pt-6">
     <!-- Copy centrado na altura da galeria (preso embaixo, parecia caído). -->
     <div class="px-page lg:grid lg:grid-cols-[1fr_min(58vw,780px)] lg:items-center lg:gap-12">
       <div class="flex flex-col gap-y-8">

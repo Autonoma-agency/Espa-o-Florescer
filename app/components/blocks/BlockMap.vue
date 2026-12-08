@@ -3,8 +3,8 @@
   endereço em linhas (o `text` do bloco, separado por " · ") e as ações
   (abrir no Maps, copiar endereço); à direita, o mapa com as cores puxadas
   para a paleta da areia, que voltam ao normal ao passar o mouse.
-  Com `address`, o Google busca o endereço e mostra o cartão do local; sem ele,
-  usa as coordenadas de `center`.
+  O mapa embutido marca as coordenadas de `center` (um pino só); `address`
+  é usado no link "Como chegar" e no "Copiar endereço".
 -->
 <script setup lang="ts">
 const props = defineProps<{
@@ -24,8 +24,10 @@ useReveal(el)
 
 const query = computed(() => props.block.address ?? `${props.block.center.lat},${props.block.center.lng}`)
 
+// O embed usa as coordenadas: buscando pelo endereço, o Google mostrava um
+// pino para cada resultado (salas, empresas do prédio). Com lat,lng, um só pino.
 const embedUrl = computed(() =>
-  `https://maps.google.com/maps?q=${encodeURIComponent(query.value)}&z=${props.block.zoom ?? 16}&hl=pt-BR&output=embed`)
+  `https://maps.google.com/maps?q=${props.block.center.lat},${props.block.center.lng}&z=${props.block.zoom ?? 16}&hl=pt-BR&output=embed`)
 
 // Abre no app/site do Google Maps (no celular, já oferece a rota).
 const openUrl = computed(() => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query.value)}`)
@@ -48,8 +50,9 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
 </script>
 
 <template>
-  <section ref="el" class="px-page bg-sand pb-16 max-sm:pb-8">
-    <div class="card grid overflow-hidden p-3 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+  <section ref="el" class="px-page bg-sand-100 pb-16 max-sm:pb-8">
+    <!-- Cartão na areia escura, em contraste com o fundo claro da página. -->
+    <div class="card !border-sand-400 !bg-sand grid overflow-hidden p-3 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <div class="flex flex-col px-7 pb-8 pt-11 max-sm:px-3 max-sm:pt-7">
         <FillTitle :text="block.title" />
 
@@ -62,7 +65,7 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
             </svg>
             <span class="font-serif text-xl leading-snug text-ink">{{ lines[0] }}</span>
           </p>
-          <ul class="mt-4 space-y-1.5 border-l border-sand-400/70 pl-[2.0625rem] text-bark">
+          <ul class="mt-4 space-y-1.5 border-l border-sand-500/50 pl-[2.0625rem] text-bark">
             <li v-for="line in lines.slice(1)" :key="line" class="text-[0.9375rem] leading-relaxed">{{ line }}</li>
           </ul>
         </address>

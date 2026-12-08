@@ -97,9 +97,11 @@ function build(w: number, h: number, start?: Point, boxes: Box[] = []) {
   // mais em pé e menos diagonal.
   const stepY = Math.max(560, vh * (mobile ? 0.85 : 1.05))
 
-  // Começa logo abaixo da primeira dobra, para não cruzar o título do hero.
-  // Em páginas curtas, começa mais cedo para ainda caber uma curva.
-  const nodes: Point[] = [start ?? [left + (right - left) * 0.16, Math.min(vh * 0.98, h * 0.35)]]
+  // Sem ponto definido pela página: entra pela borda esquerda (como na home),
+  // logo abaixo da primeira dobra, para não nascer solta no meio do conteúdo
+  // nem cruzar o título do hero. Em páginas curtas, começa mais cedo para
+  // ainda caber uma curva.
+  const nodes: Point[] = [start ?? [0, Math.min(vh * 0.98, h * 0.35)]]
   let side = 1
   for (;;) {
     const y = nodes.at(-1)![1] + stepY * (0.85 + rnd() * 0.3)
@@ -357,7 +359,7 @@ onMounted(() => {
     </svg>
     <div
       v-show="model.d" ref="tip"
-      class="group/tip absolute left-0 top-0 aspect-square w-[clamp(96px,12vw,200px)] will-change-transform"
+      class="group/tip absolute left-0 top-0 aspect-square w-[clamp(68px,12vw,200px)] will-change-transform"
     >
       <!-- Sobre texto (.is-over-text): desbota e encolhe, sem sombra. -->
       <NarcissusFlower

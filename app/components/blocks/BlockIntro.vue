@@ -56,10 +56,11 @@ onMounted(() => {
 
 <template>
   <!-- overflow-x-clip: os enfeites da moldura passam da borda no celular. -->
-  <section ref="el" class="px-page grid items-center gap-16 overflow-x-clip bg-sand pb-24 pt-16 md:grid-cols-[4fr_6fr] lg:gap-24 max-sm:pb-16 max-sm:pt-8">
+  <section ref="el" class="px-page grid items-center gap-16 overflow-x-clip bg-sand pb-24 pt-16 md:grid-cols-[4fr_6fr] lg:gap-24 max-sm:gap-10 max-sm:pb-16 max-sm:pt-8">
     <!-- z-index 0 (inline, vence a regra `main section > *`): a coluna da foto
          fica abaixo da trepadeira, para o narciso aparecer na frente da foto. -->
-    <div data-reveal class="relative mx-auto w-[min(100%,360px)] md:mx-0" style="z-index: 0">
+    <!-- No celular, foto um pouco menor: o título entra já na primeira tela. -->
+    <div data-reveal class="relative mx-auto w-[min(100%,360px)] md:mx-0 max-sm:w-[76%]" style="z-index: 0">
       <div ref="frame" class="relative aspect-[4/5]">
         <!-- Sol nascendo atrás do arco. -->
         <div data-move="-14" class="absolute right-[-9%] top-[6%] w-[40%]">
@@ -96,13 +97,14 @@ onMounted(() => {
         <span data-vine-start class="absolute bottom-0 left-0 size-px" aria-hidden="true" />
 
         <!-- Cartão com a árvore da logo, nome e CRP. -->
-        <div data-move="22" class="absolute bottom-[8%] right-[-12%]">
-          <div class="flex items-center gap-3 rounded-2xl bg-cream/95 py-3 pl-3 pr-5 shadow-[0_16px_32px_-10px_rgba(31,28,16,.4)] backdrop-blur">
-            <span class="grid size-11 place-items-center rounded-xl bg-sun-100">
-              <img src="/logo-arvore.svg" alt="" class="h-8 w-auto">
+        <!-- No celular encosta na borda da moldura e encolhe, para caber na tela. -->
+        <div data-move="22" class="absolute bottom-[8%] right-[-12%] max-sm:right-[-14%]">
+          <div class="flex items-center gap-3 rounded-2xl bg-cream/95 py-3 pl-3 pr-5 shadow-[0_16px_32px_-10px_rgba(31,28,16,.4)] backdrop-blur max-sm:gap-2.5 max-sm:py-2.5 max-sm:pl-2.5 max-sm:pr-4">
+            <span class="grid size-11 place-items-center rounded-xl bg-sun-100 max-sm:size-9">
+              <img src="/logo-arvore.svg" alt="" class="h-8 w-auto max-sm:h-6">
             </span>
             <span class="leading-tight">
-              <span class="block font-serif text-lg text-ink">{{ common?.professional ?? 'Katarine Santiago' }}</span>
+              <span class="block font-serif text-lg text-ink max-sm:text-base">{{ common?.professional ?? 'Katarine Santiago' }}</span>
               <span class="block text-xs text-bark">Psicóloga · {{ common?.crp }}</span>
             </span>
           </div>

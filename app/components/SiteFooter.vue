@@ -11,9 +11,10 @@ const year = new Date().getFullYear()
 
 <template>
   <footer class="relative overflow-hidden bg-olive-deep text-cream">
-    <div class="px-page grid gap-12 py-20 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1.2fr_1fr] lg:gap-10">
+    <!-- No celular: marca em cima e as colunas de links duas a duas. -->
+    <div class="px-page grid grid-cols-2 gap-x-6 gap-y-10 py-20 lg:grid-cols-[1.35fr_1fr_1.2fr_1fr] lg:gap-10 max-sm:py-14">
       <!-- Marca: logo e frase curta. -->
-      <div class="relative">
+      <div class="relative max-lg:col-span-2">
         <!-- Brilho suave atrás do título. -->
         <div class="pointer-events-none absolute -left-16 -top-20 size-72 rounded-full bg-sun/10 blur-3xl" aria-hidden="true" />
         <div class="relative">

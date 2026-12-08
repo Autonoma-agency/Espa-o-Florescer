@@ -10,7 +10,7 @@ useReveal(el)
     <div>
       <FillTitle tag="p" plain :text="block.text" class="max-w-[30ch] font-serif text-[clamp(1.625rem,3.2vw,2.625rem)] font-light leading-[1.28] tracking-[-0.015em]" />
       <div v-if="block.paragraphs?.length" class="mt-8 flex max-w-[62ch] flex-col gap-5">
-        <p v-for="(p, i) in block.paragraphs" :key="i" data-reveal class="body-2 text-cream/85">{{ p }}</p>
+        <p v-for="(p, i) in block.paragraphs" :key="i" data-reveal class="body-2 text-cream/85 max-sm:text-base max-sm:leading-relaxed">{{ p }}</p>
       </div>
       <NuxtLink v-if="block.cta" data-reveal :to="block.cta.to" :target="block.cta.target" class="btn btn-outline-on-dark mt-10">{{ block.cta.label }}</NuxtLink>
     </div>

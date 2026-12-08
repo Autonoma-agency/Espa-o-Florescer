@@ -21,6 +21,8 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 // Na home, o header fica verde (cor da parede do vídeo do hero) até a página rolar;
 // depois, o fundo bege translúcido das outras páginas.
 const overlay = computed(() => route.path === '/' && !scrolled.value && !open.value)
+// No Atendimento o hero (galeria) é da areia clara: o header acompanha.
+const light = computed(() => route.path === '/atendimento')
 </script>
 
 <template>
@@ -29,7 +31,7 @@ const overlay = computed(() => route.path === '/' && !scrolled.value && !open.va
     :class="[
       hidden ? '-translate-y-full' : 'translate-y-0',
       scrolled ? 'border-parchment shadow-soft' : 'border-transparent',
-      overlay ? 'bg-[#45402a] text-cream' : 'bg-sand/90 text-ink backdrop-blur',
+      overlay ? 'bg-[#45402a] text-cream' : light ? 'bg-sand-100/90 text-ink backdrop-blur' : 'bg-sand/90 text-ink backdrop-blur',
     ]"
   >
     <div class="px-page flex h-[72px] items-center gap-8">
